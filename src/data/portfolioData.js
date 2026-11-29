@@ -67,19 +67,19 @@ export const EXPERIENCE_DATA = [
       "Khatib Shalat Jum'at, Imam Shalat Wajib, Kultum Ramadhan di Masjid Kampung",
     ],
   },
-    {
-    id: "exp-2",
-    period: "SMA Kelas 10 - Kelas 11 (Sekarang)",
-    role: "Team HK Tangguh Ust Abu Zakariya",
-    organization: "Team Asist. Mudir",
-    location: "Sukoharjo, Indonesia",
-    description:
-      "",
-    highlights: [
-      "Mengurus Website Pribadi Ust Abu Zakariya",
-      "Mengurus Kajian Ust Abu Zakariya",
-    ],
-  },
+  //   {
+  //   id: "exp-2",
+  //   period: "SMA Kelas 10 - Kelas 11 (Sekarang)",
+  //   role: "Team HK Tangguh Ust Abu Zakariya",
+  //   organization: "Team Asist. Mudir",
+  //   location: "Sukoharjo, Indonesia",
+  //   description:
+  //     "",
+  //   highlights: [
+  //     "Mengurus Website Pribadi Ust Abu Zakariya",
+  //     "Mengurus Kajian Ust Abu Zakariya",
+  //   ],
+  // },
       {
     id: "exp-3",
     period: "SMP Kelas 9 - Kelas 11 (Sekarang)",
