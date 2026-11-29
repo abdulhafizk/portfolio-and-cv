@@ -9,12 +9,15 @@ import ProjectDetailPage from "./components/ProjectDetailPage";
 import DesignGallerySection from "./components/DesignGallerySection";
 import Contact from "./components/Contact";
 import BackToTop from "./components/BackToTop";
+import IntroSplash from "./components/IntroSplash";
 import { PROFILE_DATA, PROJECTS_DATA } from "./data/portfolioData";
 
 const THEME_STORAGE_KEY = "portfolio-theme-preference";
 const SECTION_IDS = ["about", "skills", "achievements", "projects", "design-gallery", "contact"];
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
+
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -129,42 +132,42 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-      if (selectedProject) return;
+    if (selectedProject) return;
 
-      const handleScroll = () => {
-        const scrollPosition = window.scrollY + 140;
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 140;
 
-        // Jika sudah mentok sampai bagian paling bawah halaman, aktifkan section terakhir yang ada
-        const nearBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 24;
+      // Jika sudah mentok sampai bagian paling bawah halaman, aktifkan section terakhir yang ada
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
 
-        if (nearBottom) {
-          for (let i = SECTION_IDS.length - 1; i >= 0; i -= 1) {
-            const el = document.getElementById(SECTION_IDS[i]);
-            if (el) {
-              setActiveSection(SECTION_IDS[i]);
-              return;
-            }
+      if (nearBottom) {
+        for (let i = SECTION_IDS.length - 1; i >= 0; i -= 1) {
+          const el = document.getElementById(SECTION_IDS[i]);
+          if (el) {
+            setActiveSection(SECTION_IDS[i]);
+            return;
           }
         }
+      }
 
-        for (const id of SECTION_IDS) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(id);
-            break;
-          }
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        const height = el.offsetHeight;
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          setActiveSection(id);
+          break;
         }
-      };
+      }
+    };
 
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      handleScroll();
-      return () => window.removeEventListener("scroll", handleScroll);
-    }, [selectedProject]);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [selectedProject]);
 
   const showToast = useCallback((message) => {
     setToastMessage(message);
@@ -187,6 +190,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+      {showIntro && (
+        <IntroSplash isDark={isDark} onFinish={() => setShowIntro(false)} />
+      )}
+
       <Navbar
         activeSection={selectedProject ? "projects" : activeSection}
         isDark={isDark}
