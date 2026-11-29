@@ -5,6 +5,7 @@ import {
   FiCheck,
   FiCompass,
   FiLayers,
+  FiActivity,
 } from "react-icons/fi";
 import {
   PROFILE_DATA,
@@ -35,6 +36,10 @@ export default function About() {
     ? PROFILE_DATA.focusAreas.filter(Boolean)
     : ["Frontend Development", "UI/UX & Visual", "Organisasi & Dakwah"];
 
+  const summaryText = hasMeaningfulText(PROFILE_DATA?.aboutSummary)
+    ? PROFILE_DATA.aboutSummary
+    : "Mengembangkan antarmuka web modern yang bersih, responsif, dan terstruktur dengan perhatian pada pengalaman pengguna serta kualitas kode.";
+
   return (
     <section
       id="about"
@@ -56,7 +61,7 @@ export default function About() {
           </div>
 
           {hasMeaningfulText(PROFILE_DATA?.location) && (
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-2xs">
               <FiMapPin
                 className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400"
                 aria-hidden="true"
@@ -84,8 +89,8 @@ export default function About() {
                 </span>
               </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {PROFILE_DATA?.aboutSummary}
+              <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                {summaryText}
               </p>
             </div>
 
@@ -101,7 +106,7 @@ export default function About() {
                 {focusAreas.map((area, idx) => (
                   <span
                     key={`focus-${idx}`}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
+                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/75 px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors duration-200 hover:border-amber-600/35"
                   >
                     {area}
                   </span>
@@ -117,9 +122,13 @@ export default function About() {
           >
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Ringkasan Rekam Jejak
-                </p>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  <FiActivity
+                    className="h-4 w-4 text-amber-700 dark:text-amber-400"
+                    aria-hidden="true"
+                  />
+                  <span>Ringkasan Rekam Jejak</span>
+                </div>
                 <span className="rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
                   Overview
                 </span>
@@ -132,29 +141,29 @@ export default function About() {
             </div>
 
             <div className="mt-6 grid grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3.5 transition-colors duration-200 hover:border-amber-600/35">
-                <p className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/35">
+                <p className="font-editorial text-2xl text-[var(--text-primary)] sm:text-3xl">
                   {experienceCount}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                   Pengalaman
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3.5 transition-colors duration-200 hover:border-emerald-600/35">
-                <p className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/35">
+                <p className="font-editorial text-2xl text-[var(--text-primary)] sm:text-3xl">
                   {educationCount}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                   Pendidikan
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/65 p-3.5 transition-colors duration-200 hover:border-amber-600/35">
-                <p className="text-xl font-bold text-amber-700 dark:text-amber-400 sm:text-2xl">
+              <div className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/45">
+                <p className="font-editorial text-2xl text-amber-700 dark:text-amber-400 sm:text-3xl">
                   {activeExperienceCount}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
                   Aktif
                 </p>
               </div>
@@ -164,7 +173,7 @@ export default function About() {
           {/* Bento Tile 3: Pengalaman */}
           <Reveal
             delay={120}
-            className="group/exp flex flex-col justify-between rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/45 sm:p-8 lg:col-span-7"
+            className="group/exp flex flex-col justify-between rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition-all duration-200 hover:border-amber-600/45 sm:p-8 lg:col-span-7"
           >
             <div>
               <div className="mb-7 flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
@@ -186,7 +195,7 @@ export default function About() {
                 </span>
               </div>
 
-              <div className="space-y-7">
+              <div className="space-y-6">
                 {experienceList.map((item, index) => {
                   const active = isCurrentPeriod(item.period);
                   const highlights = item.highlights?.filter(Boolean) ?? [];
@@ -197,11 +206,11 @@ export default function About() {
                   return (
                     <article
                       key={item.id || `exp-${index}`}
-                      className="relative border-l border-[var(--border-hairline)] pl-6 last:pb-1"
+                      className="relative rounded-2xl border border-transparent border-l-[var(--border-hairline)] py-1 pl-6 transition-colors duration-200 hover:border-[var(--border-hairline)]/70 hover:bg-[var(--bg-subtle)]/30 last:pb-1"
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] ${
+                        className={`absolute -left-[5px] top-2.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] ${
                           active
                             ? "bg-amber-600 dark:bg-amber-400"
                             : "bg-stone-400 dark:bg-stone-600"
@@ -250,11 +259,11 @@ export default function About() {
                       )}
 
                       {highlights.length > 0 && (
-                        <ul className="mt-3.5 space-y-2 text-xs text-[var(--text-secondary)]">
+                        <ul className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                           {highlights.map((point, idx) => (
                             <li
-                              key={`${item.id}-hl-${idx}`}
-                              className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-0.5"
+                              key={`${item.id || index}-hl-${idx}`}
+                              className="flex items-start gap-2"
                             >
                               <FiCheck
                                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
@@ -282,7 +291,7 @@ export default function About() {
           {/* Bento Tile 4: Pendidikan */}
           <Reveal
             delay={160}
-            className="group/edu flex flex-col justify-between rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/45 sm:p-8 lg:col-span-5"
+            className="group/edu flex flex-col justify-between rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition-all duration-200 hover:border-emerald-600/45 sm:p-8 lg:col-span-5"
           >
             <div>
               <div className="mb-7 flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
@@ -304,7 +313,7 @@ export default function About() {
                 </span>
               </div>
 
-              <div className="space-y-7">
+              <div className="space-y-6">
                 {educationList.map((edu, index) => {
                   const active = isCurrentPeriod(edu.period);
                   const highlights = edu.highlights?.filter(Boolean) ?? [];
@@ -314,11 +323,11 @@ export default function About() {
                   return (
                     <article
                       key={edu.id || `edu-${index}`}
-                      className="relative border-l border-[var(--border-hairline)] pl-6 last:pb-1"
+                      className="relative rounded-2xl border border-transparent border-l-[var(--border-hairline)] py-1 pl-6 transition-colors duration-200 hover:border-[var(--border-hairline)]/70 hover:bg-[var(--bg-subtle)]/30 last:pb-1"
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] ${
+                        className={`absolute -left-[5px] top-2.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] ${
                           active
                             ? "bg-emerald-600 dark:bg-emerald-400"
                             : "bg-stone-400 dark:bg-stone-600"
@@ -364,11 +373,11 @@ export default function About() {
                       )}
 
                       {highlights.length > 0 && (
-                        <ul className="mt-3.5 space-y-2 text-xs text-[var(--text-secondary)]">
+                        <ul className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                           {highlights.map((point, idx) => (
                             <li
-                              key={`${edu.id}-hl-${idx}`}
-                              className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-0.5"
+                              key={`${edu.id || index}-hl-${idx}`}
+                              className="flex items-start gap-2"
                             >
                               <FiCheck
                                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400"

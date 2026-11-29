@@ -206,7 +206,7 @@ export const SKILLS_DATA = [
 export const PROJECTS_DATA = [
   { // Command Center Pribadi
     id: "command-center-pribadi",
-    categories: ["Aplikasi Web","Mobile App", "Colab with Ai"],
+    categories: ["Aplikasi Web","Mobile App",],
     title: "Command Center Pribadi",
     summary:
       "Aplikasi web dashboard manajemen tugas harian dengan fitur filter status, prioritas, dan penyimpanan data di Database.",
@@ -309,7 +309,7 @@ export const PROJECTS_DATA = [
   },
   { // Library Tap System
     id: "library-tap-system",
-    categories: ["Aplikasi Web", "Mobile App", "Colab with Ai"],
+    categories: ["Aplikasi Web", "Mobile App",],
     title: "Library Tap System - Presensi & Perpustakaan Digital Santri",
     summary:
       "Sistem digital untuk manajemen presensi dan perpustakaan yang dirancang khusus untuk santri.",
