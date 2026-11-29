@@ -73,7 +73,7 @@ const LOOKS = {
 /* ------------------------------------------------------------------ *
  * Logo -> texture + signed distance field
  * ------------------------------------------------------------------ */
-const TEX = 1024;
+const TEX = 768;
 const BOX = 0.75;
 
 function loadImage(src) {
@@ -249,14 +249,14 @@ function loadLogo(logo) {
 }
 
 /* ------------------------------------------------------------------ *
- * Shader WebGL2
+ * Shader WebGL2 (60fps Optimized)
  * ------------------------------------------------------------------ */
 const VERT = `#version 300 es
 in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
 
 const FRAG = `#version 300 es
-precision highp float;
+precision mediump float;
 out vec4 outColor;
 
 uniform vec2 uCenter;
@@ -453,8 +453,10 @@ void main() {
     float streak = 0.35 * uStreak * bw * mix(0.15, 1.0, cornerW) * pow(1.0 - xf, 1.5) * uOptics;
     vec2 tangent = vec2(-nOut.y, nOut.x);
     vec3 acc = vec3(0.0), wsum = vec3(0.0);
-    for (int i = 0; i < 20; i++) {
-      float lam = (float(i) + 0.5) / 20.0;
+
+    const int SAMPLES = 8;
+    for (int i = 0; i < SAMPLES; i++) {
+      float lam = (float(i) + 0.5) / float(SAMPLES);
       float c = uDisp * (1.0 - 2.0 * lam);
       vec2 along = tangent * (streak * 2.0 * (fract(float(i) * 0.618034 + 0.31) - 0.5));
       float cf = uDisp * (1.0 - 2.0 * lam) * (lam > 0.5 ? 1.0 : 0.5);
@@ -470,6 +472,7 @@ void main() {
       acc += mix(back, l.rgb, l.a) * w;
       wsum += w;
     }
+
     vec3 trans = acc / wsum;
     float tl = dot(trans, vec3(0.2126, 0.7152, 0.0722));
     trans = clamp(tl + (trans - tl) * (1.0 + uVivid * uOptics), 0.0, 1.0);
@@ -521,10 +524,18 @@ void main() {
 }`;
 
 /* ------------------------------------------------------------------ *
- * Renderer
+ * Renderer WebGL2
  * ------------------------------------------------------------------ */
 function createRenderer(canvas) {
-  const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    alpha: false,
+    depth: false,
+    stencil: false,
+    premultipliedAlpha: false,
+    preserveDrawingBuffer: false,
+    powerPreference: "high-performance",
+  });
   if (!gl) return null;
 
   const compile = (type, src) => {
@@ -902,7 +913,8 @@ export function GlassIconReveal({
 function startEngine(wrap, live) {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
-  canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+  canvas.style.cssText =
+    "position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform;transform:translateZ(0)";
   wrap.appendChild(canvas);
 
   let renderer = null;
@@ -929,13 +941,16 @@ function startEngine(wrap, live) {
   let last = 0;
   let completedFired = false;
 
+  let cw = wrap.clientWidth || window.innerWidth;
+  let ch = wrap.clientHeight || window.innerHeight;
+
   if (reduceMotion) {
     setTimeout(() => live.current.onComplete?.(), 600);
   }
 
   function tick(now) {
     raf = 0;
-    const dt = Math.min(0.1, (now - last) / 1000);
+    const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const { settings: P, loop, speed, time: fixed, onComplete } = live.current;
     const end = endOf(P);
@@ -965,7 +980,7 @@ function startEngine(wrap, live) {
             playing = false;
             if (!completedFired) {
               completedFired = true;
-              setTimeout(() => onComplete?.(), 350);
+              setTimeout(() => onComplete?.(), 300);
             }
           }
         }
@@ -974,9 +989,7 @@ function startEngine(wrap, live) {
     }
 
     if (dirty && logo && renderer && !lost) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = canvas.clientWidth;
-      const ch = canvas.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.round(cw * dpr));
       const h = Math.max(1, Math.round(ch * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -1007,7 +1020,12 @@ function startEngine(wrap, live) {
   });
   io.observe(wrap);
 
-  const ro = new ResizeObserver(() => {
+  const ro = new ResizeObserver((entries) => {
+    const rect = entries[0]?.contentRect;
+    if (rect) {
+      cw = rect.width;
+      ch = rect.height;
+    }
     dirty = true;
     kick();
   });
