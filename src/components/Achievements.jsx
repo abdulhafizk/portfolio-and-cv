@@ -104,7 +104,7 @@ export default function Achievements() {
                         src={item.image}
                         alt={`${item.title}${item.issuer ? ` — ${item.issuer}` : ""}`}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-400 ease-out group-hover:scale-105"
+                        className="h-full w-full object-cover grayscale transition-transform duration-400 ease-out group-hover:scale-105"
                       />
                       <span className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-stone-950/75 text-white opacity-90 backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:opacity-100">
                         <FiMaximize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export default function Achievements() {
               <img
                 src={selectedItem.image}
                 alt={`${selectedItem.title}${selectedItem.issuer ? ` — ${selectedItem.issuer}` : ""}`}
-                className="max-h-[66vh] w-auto max-w-full rounded-xl object-contain"
+                className="max-h-[66vh] w-auto grayscale max-w-full rounded-xl object-contain"
               />
             </div>
 
