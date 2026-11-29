@@ -4,52 +4,68 @@ import {
   FiCopy,
   FiCheck,
   FiMapPin,
+  FiClock,
+  FiMail,
   FiArrowUpRight,
 } from "react-icons/fi";
 import { PROFILE_DATA } from "../data/portfolioData";
 
-const FOCUS_TAGS = [
-  "React & Vite",
-  "Tailwind CSS",
-  "UI/UX Systems",
-  "Responsive Web",
-];
+const DEFAULT_DESCRIPTION =
+  "Mengembangkan aplikasi web modern yang cepat, responsif, dan terstruktur dengan perhatian pada detail antarmuka, keterbacaan tipografi, serta alur interaksi yang nyaman di berbagai perangkat.";
 
 export default function Hero({ onShowToast }) {
   const [copied, setCopied] = useState(false);
 
+  const email = PROFILE_DATA?.email || "";
+  const availabilityText =
+    PROFILE_DATA?.availability ||
+    PROFILE_DATA?.avaibility ||
+    "Available for Project";
+  const heroImage =
+    PROFILE_DATA?.heroImage ||
+    PROFILE_DATA?.avatar ||
+    PROFILE_DATA?.photo ||
+    "";
+  const heroDescription =
+    PROFILE_DATA?.heroSubheadline?.trim() || DEFAULT_DESCRIPTION;
+
+  const initials = (PROFILE_DATA?.name || "AH")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+  const socials = Array.isArray(PROFILE_DATA?.socials)
+    ? PROFILE_DATA.socials.filter((s) => s?.name && s?.url)
+    : [];
+
   const handleCopyEmail = async () => {
+    if (!email) return;
     try {
-      await navigator.clipboard.writeText(PROFILE_DATA.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
-      onShowToast?.(`Email ${PROFILE_DATA.email} berhasil disalin.`);
+      onShowToast?.(`Email ${email} berhasil disalin.`);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       onShowToast?.("Gagal menyalin email secara otomatis.");
     }
   };
 
-  const stats = PROFILE_DATA.stats?.filter((s) => s.label || s.value) ?? [];
-  const socials = PROFILE_DATA.socials?.filter((s) => s.name && s.url) ?? [];
-
   return (
     <section
       id="hero"
       className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28"
     >
-      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Kolom Kiri: Editorial Headline */}
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Kolom Kiri: Editorial Headline, Deskripsi & CTA */}
         <div className="space-y-7 lg:col-span-7">
           <div className="reveal-visible inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-emerald-500/40">
             <span
               className="h-2 w-2 rounded-full bg-emerald-500"
               aria-hidden="true"
             />
-            <span>
-              {PROFILE_DATA.availability ||
-                PROFILE_DATA.avaibility ||
-                "Available for Collaboration"}
-            </span>
+            <span>{availabilityText}</span>
           </div>
 
           <div
@@ -65,8 +81,8 @@ export default function Hero({ onShowToast }) {
                 presisi, bersih, & berkarakter.
               </span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              {PROFILE_DATA.heroSubheadline}
+            <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]">
+              {heroDescription}
             </p>
           </div>
 
@@ -92,106 +108,140 @@ export default function Hero({ onShowToast }) {
 
             <button
               type="button"
-              onClick={handleCopyEmail}
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
-              {copied ? (
-                <>
-                  <FiCheck
-                    className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
-                    aria-hidden="true"
-                  />
-                  <span>Email Tersalin</span>
-                </>
-              ) : (
-                <>
-                  <FiCopy className="h-4 w-4" aria-hidden="true" />
-                  <span>{PROFILE_DATA.email}</span>
-                </>
-              )}
+              <span>Hubungi Saya</span>
             </button>
           </div>
+
+          {socials.length > 0 && (
+            <div
+              style={{ animationDelay: "190ms" }}
+              className="reveal-visible flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-5"
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+                Kanal
+              </span>
+              {socials.map((social, idx) => (
+                <a
+                  key={`${social.name}-${idx}`}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group/link inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                >
+                  <span>{social.name}</span>
+                  <FiArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Kolom Kanan: Kartu Profil Ringkas yang Lebih Berisi & Rapi */}
+        {/* Kolom Kanan: Bingkai Visual + Kartu Status Mengambang */}
         <div
           style={{ animationDelay: "180ms" }}
-          className="reveal-visible lg:col-span-5"
+          className="reveal-visible relative pb-8 sm:pb-10 lg:col-span-5"
         >
-          <div className="animate-float-slow rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 shadow-xs transition-colors duration-250 hover:border-amber-600/35 sm:p-8">
-            <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-5">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">
-                  Profil Ringkas
-                </p>
-                <p className="mt-1 text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
-                  {PROFILE_DATA.name}
-                </p>
-              </div>
+          <div className="group/frame overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 shadow-xs transition-colors duration-250 hover:border-amber-600/35 sm:p-3">
+            <div className="aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)]/70 bg-[var(--bg-subtle)]">
+              {heroImage ? (
+                <img
+                  src={heroImage}
+                  alt={PROFILE_DATA?.name || "Foto Profil"}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/frame:scale-[1.02]"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-amber-500/12 via-[var(--bg-surface)] to-[var(--bg-subtle)] p-6 text-center">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-400/15 font-editorial text-4xl italic text-amber-700 dark:text-amber-400">
+                    {initials || "AH"}
+                  </div>
+                  <p className="text-base font-bold tracking-tight text-[var(--text-primary)]">
+                    {PROFILE_DATA?.name}
+                  </p>
+                  <p className="max-w-[230px] text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {PROFILE_DATA?.role || "Frontend Developer & UI/UX Enthusiast"}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
-                <FiMapPin
-                  className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400"
+{/* Kartu Ringkas Mengambang di Pojok Bawah */}
+          <div className="animate-float-slow mt-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 p-5 shadow-lg backdrop-blur-xs transition-colors duration-200 hover:border-amber-600/35 sm:absolute sm:-bottom-10 sm:-right-5 sm:mt-0 sm:w-76">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
                   aria-hidden="true"
                 />
-                <span>{PROFILE_DATA.location || "Indonesia"}</span>
+                <span>{availabilityText}</span>
               </span>
             </div>
 
-            {stats.length > 0 && (
-              <dl className="mt-5 grid grid-cols-3 gap-2.5 border-b border-[var(--border-hairline)] pb-6">
-                {stats.map((stat, idx) => (
-                  <div
-                    key={`${stat.label}-${idx}`}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 px-3 py-3 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/35"
-                  >
-                    <dt className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-1 font-editorial text-2xl font-normal text-[var(--text-primary)] sm:text-3xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-
-            <div className="mt-6 space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-                Fokus Utama
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {FOCUS_TAGS.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/40"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {socials.length > 0 && (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
-                <div className="flex flex-wrap items-center gap-4">
-                  {socials.map((social, idx) => (
-                    <a
-                      key={`${social.name}-${idx}`}
-                      href={social.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                    >
-                      <span>{social.name}</span>
-                      <FiArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ))}
+            <dl className="mt-2.5 divide-y divide-[var(--border-hairline)]/80 text-xs">
+              <div className="flex items-center gap-3 py-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-amber-700 dark:text-amber-400">
+                  <FiMapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]/80">
+                    Domisili
+                  </dt>
+                  <dd className="truncate font-medium text-[var(--text-primary)]">
+                    {PROFILE_DATA?.location || "Indonesia"}
+                  </dd>
                 </div>
               </div>
+
+              <div className="flex items-center gap-3 py-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-amber-700 dark:text-amber-400">
+                  <FiClock className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]/80">
+                    Waktu Balas
+                  </dt>
+                  <dd className="truncate font-medium text-[var(--text-primary)]">
+                    Respons dalam 24 jam
+                  </dd>
+                </div>
+              </div>
+
+              {email && (
+                <div className="flex items-center gap-3 pt-2.5 pb-0.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-amber-700 dark:text-amber-400">
+                    <FiMail className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <dt className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]/80">
+                      Email
+                    </dt>
+                    <dd className="truncate font-medium text-[var(--text-primary)]">
+                      <a
+                        href={`mailto:${email}`}
+                        className="underline-offset-4 transition-colors hover:text-amber-700 hover:underline dark:hover:text-amber-400"
+                      >
+                        {email}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              )}
+            </dl>
+
+            {PROFILE_DATA?.signature && (
+              <p className="mt-3 border-t border-[var(--border-hairline)] pt-2.5 text-right font-editorial text-xl italic text-[var(--text-secondary)]">
+                {PROFILE_DATA.signature}
+              </p>
             )}
           </div>
         </div>

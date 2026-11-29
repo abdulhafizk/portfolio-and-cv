@@ -3,6 +3,7 @@ import certKalibrasiKisr from "../assets/certificate/Abdul Hafizh Kustiawan_Kali
 import certKalibrasiPdf from "../assets/certificate/Abdul Hafizh Kustiawan_Kalibrasi_October 2025.pdf";
 import certSagawa from "../assets/certificate/Abdul Hafizh Kustiawan_SAGAWA 2026_13 November 2026 .png";
 import certPialastim from "../assets/certificate/Abdul Hafizh Kustiawan_Piala STIM 2026_28 November 2026.jpg";
+import heroImage from "../assets/potoku/hafizh.jpeg";
 
 import { buildProject1Gallery } from "../utils/projectGalleryLoader";
 import { buildProject2Gallery } from "../utils/projectGalleryLoader";
@@ -30,6 +31,7 @@ export const PROFILE_DATA = {
   role: "Frontend Developer & UI/UX Enthusiast",
   email: "hazzwayan.std@gmail.com",
   phone: "+62 822-4713-4797", // ganti dengan nomor aslimu
+  heroImage: heroImage,
   whatsappUrl: "wa.me/+6282247134797", // ganti dengan nomor WhatsApp-mu (format: wa.me/<nomor>)
   availability: "Available for Collaboration",
   heroHeadline:
@@ -37,7 +39,7 @@ export const PROFILE_DATA = {
   heroSubheadline:
     "I am a passionate frontend developer and UI/UX enthusiast dedicated to creating seamless digital experiences. With a keen eye for design and a strong foundation in frontend technologies, I strive to bring innovative ideas to life through intuitive interfaces and engaging user interactions.",
   aboutSummary:
-    "I am a passionate frontend developer and UI/UX enthusiast dedicated to creating seamless digital experiences. With a keen eye for design and a strong foundation in frontend technologies, I strive to bring innovative ideas to life through intuitive interfaces and engaging user interactions.",
+    "hai, Saya Abdul Hafizh Kustiawan, Asal Saya dari Wirokerten, Banguntapan, Bantul, Daerah Istimewa Yogyakarta. Saya seorang pengembang frontend dan antusias UI/UX yang berdedikasi untuk menciptakan pengalaman digital yang mulus. Dengan mata yang tajam untuk desain dan fondasi yang kuat dalam teknologi frontend, saya berusaha mewujudkan ide-ide inovatif melalui antarmuka yang intuitif dan interaksi pengguna yang menarik.",
   stats: [
     { label: "Tahun Fokus", value: "2+" },
     { label: "Proyek & Studi", value: "3+" },
@@ -60,7 +62,7 @@ export const EXPERIENCE_DATA = [
     description:
       "",
     highlights: [
-      "Mengurus Sound System Masjid Jami Hubbul Khoir Sukoharjo",
+      "Mengelola kebutuhan audio dan operasional teknis untuk kegiatan kajian serta siaran langsung masjid.",
       "Live Kajian Menggunkan Beberapa Platform Streaming. Youtube, Facebook, Instagram.",
       "Khatib Shalat Jum'at, Imam Shalat Wajib, Kultum Ramadhan di Masjid Kampung",
     ],
