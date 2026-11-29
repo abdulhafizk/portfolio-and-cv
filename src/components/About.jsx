@@ -340,6 +340,13 @@ export default function About() {
                 })}
               </div>
             </div>
+
+            <div className="mt-7 flex items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-secondary)]">
+              <span>Disiplin akademik, tahfidz & karakter</span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                Terverifikasi
+              </span>
+            </div>
           </Reveal>
 
           {/* Kolom Kanan (50%): Pengalaman */}
@@ -475,6 +482,13 @@ export default function About() {
                   );
                 })}
               </div>
+            </div>
+
+            <div className="mt-7 flex items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--text-secondary)]">
+              <span>Kolaborasi, kepemimpinan & eksekusi</span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                Lini Masa Aktif
+              </span>
             </div>
           </Reveal>
         </div>
