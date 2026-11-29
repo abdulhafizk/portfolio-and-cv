@@ -39,7 +39,7 @@ export const PROFILE_DATA = {
   heroSubheadline:
     "I am a passionate frontend developer and UI/UX enthusiast dedicated to creating seamless digital experiences. With a keen eye for design and a strong foundation in frontend technologies, I strive to bring innovative ideas to life through intuitive interfaces and engaging user interactions.",
   aboutSummary:
-    "hai, Saya Abdul Hafizh Kustiawan, Asal Saya dari Wirokerten, Banguntapan, Bantul, Daerah Istimewa Yogyakarta. Saya seorang pengembang frontend dan antusias UI/UX yang berdedikasi untuk menciptakan pengalaman digital yang mulus. Dengan mata yang tajam untuk desain dan fondasi yang kuat dalam teknologi frontend, saya berusaha mewujudkan ide-ide inovatif melalui antarmuka yang intuitif dan interaksi pengguna yang menarik.",
+    "I am a passionate frontend developer and UI/UX enthusiast dedicated to creating seamless digital experiences. With a keen eye for design and a strong foundation in frontend technologies, I strive to bring innovative ideas to life through intuitive interfaces and engaging user interactions.",
   stats: [
     { label: "Tahun Fokus", value: "2+" },
     { label: "Proyek & Studi", value: "3+" },
@@ -56,15 +56,15 @@ export const EXPERIENCE_DATA = [
       {
     id: "exp-1",
     period: "2023 - Sekarang",
-    role: "Another Skills",
+    role: "Other Skills",
     organization: "-",
     location: "Sukoharjo, Indonesia",
     description:
       "",
     highlights: [
       "Mengelola kebutuhan audio dan operasional teknis untuk kegiatan kajian serta siaran langsung masjid.",
-      "Live Kajian Menggunkan Beberapa Platform Streaming. Youtube, Facebook, Instagram.",
-      "Khatib Shalat Jum'at, Imam Shalat Wajib, Kultum Ramadhan di Masjid Kampung",
+      "Live kajian menggunakan beberapa platform streaming. YouTube, Facebook, Instagram.",
+      "Khatib shalat jum'at, Imam shalat wajib, Kultum ramadhan di masjid kampung",
     ],
   },
   //   {
