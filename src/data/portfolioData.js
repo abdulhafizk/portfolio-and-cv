@@ -3,7 +3,7 @@ import certKalibrasiKisr from "../assets/certificate/Abdul Hafizh Kustiawan_Kali
 import certKalibrasiPdf from "../assets/certificate/Abdul Hafizh Kustiawan_Kalibrasi_October 2025.pdf";
 import certSagawa from "../assets/certificate/Abdul Hafizh Kustiawan_SAGAWA 2026_13 November 2026 .png";
 import certPialastim from "../assets/certificate/Abdul Hafizh Kustiawan_Piala STIM 2026_28 November 2026.jpg";
-import heroImage from "../assets/potoku/hafizh.jpeg";
+import heroImage from "../assets/potoku/fotoku.png";
 
 import { buildProject1Gallery } from "../utils/projectGalleryLoader";
 import { buildProject2Gallery } from "../utils/projectGalleryLoader";

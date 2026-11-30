@@ -157,7 +157,7 @@ export default function Hero({ onShowToast }) {
                 <img
                   src={heroImage}
                   alt={PROFILE_DATA?.name || "Foto Profil"}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/frame:scale-[1.02]"
+                  className="h-full w-full object-[75%_5%] object-cover transition-transform duration-500 ease-out group-hover/frame:scale-[1.02]"
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-amber-500/12 via-[var(--bg-surface)] to-[var(--bg-subtle)] p-6 text-center">
