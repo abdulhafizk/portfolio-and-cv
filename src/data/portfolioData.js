@@ -617,3 +617,113 @@ export const ACHIEVEMENTS_DATA = [
     credentialUrl: "https://www.dicoding.com/certificates/KEXLM767RZG2",
   },
 ];
+
+export const BOOKS_DATA = [
+  {
+    id: "menata-hati-bising-layar",
+    featured: true,
+    title: "Menata Hati di Tengah Bisingnya Layar",
+    subtitle:
+      "Refleksi seorang santri dan pembelajar teknologi tentang adab, fokus, dan keberkahan ilmu.",
+    category: "Refleksi & Dakwah",
+    year: "2025",
+    pages: "164 Halaman",
+    status: "Terbit",
+    coverBg: "from-[#A64B14] via-[#8E3D0E] to-[#562205]",
+    coverTag: "EDISI CETAK & DIGITAL",
+    quote:
+      "“Teknologi seharusnya memperluas manfaat dakwah dan mempermudah amal, bukan mencuri kekhusyukan hati dari mengingat-Nya.”",
+    synopsis:
+      "Buku ini merangkum catatan-catatan reflektif tentang bagaimana menjaga keseimbangan antara mendalami dunia digital modern dengan tradisi keilmuan pesantren.",
+    chapters: [
+      {
+        title: "Bab 1 — Niat di Balik Setiap Baris Kode",
+        preview:
+          "Menata ulang orientasi belajar teknologi agar setiap karya yang dibangun tetap bernilai ibadah dan memberi manfaat nyata.",
+      },
+      {
+        title: "Bab 2 — Menjaga Fokus di Era Notifikasi Tanpa Henti",
+        preview:
+          "Langkah praktis mengelola perhatian dan waktu layar supaya tidak menggerus kekhusyukan ibadah maupun kedalaman berpikir.",
+      },
+      {
+        title: "Bab 3 — Masjid sebagai Pusat Peradaban & Kolaborasi Pemuda",
+        preview:
+          "Catatan pengelolaan kegiatan remaja masjid, kajian, dan kerja tim yang berlandaskan ukhuwah.",
+      },
+      {
+        title: "Bab 4 — Merawat Hafalan di Tengah Kesibukan Proyek",
+        preview:
+          "Ritme murajaah harian dan kedisiplinan santri dalam menjaga hafalan di sela aktivitas belajar dan praktik.",
+      },
+    ],
+  },
+  {
+    id: "antarmuka-yang-tenang",
+    featured: false,
+    title: "Antarmuka yang Tenang",
+    subtitle:
+      "Catatan praktis merancang UI/UX yang bersih, manusiawi, dan tidak melelahkan mata.",
+    category: "Desain & Teknologi",
+    year: "2026",
+    pages: "128 Halaman",
+    status: "Belum Terbit",
+    coverBg: "from-zinc-800 via-zinc-900 to-black",
+    coverTag: "NASKAH BUKU • DRAFT 75%",
+    quote:
+      "“Desain yang baik tidak berteriak meminta perhatian; ia menuntun pengguna dengan tenang menuju tujuannya.”",
+    synopsis:
+      "Panduan ringkas mengenai prinsip hierarki visual, pemilihan tipografi editorial, sistem warna yang nyaman, serta implementasi komponen frontend.",
+    chapters: [
+      {
+        title: "Bab 1 — Mengapa Banyak Antarmuka Terasa Bising?",
+        preview:
+          "Mengenali elemen visual berlebihan, kotak berlebih, dan alur yang membingungkan pengguna.",
+      },
+      {
+        title: "Bab 2 — Tipografi, Spasi, dan Ritme Membaca",
+        preview:
+          "Mengatur ukuran huruf, jarak baris, dan ruang kosong agar konten mudah dipindai.",
+      },
+      {
+        title: "Bab 3 — Membangun Design Token yang Konsisten",
+        preview:
+          "Menjaga keselarasan warna, border, dan status komponen dari desain menuju kode.",
+      },
+    ],
+  },
+  {
+    id: "jejak-langkah-serambi-masjid",
+    featured: false,
+    title: "Jejak Langkah di Serambi Masjid",
+    subtitle:
+      "Kumpulan khutbah singkat, kultum Ramadhan, dan catatan kepemimpinan remaja masjid.",
+    category: "Catatan Pesantren",
+    year: "2024",
+    pages: "112 Halaman",
+    status: "Terbit",
+    coverBg: "from-[#2B3D34] via-[#1F2E27] to-[#121C17]",
+    coverTag: "ANTOLOGI CATATAN",
+    quote:
+      "“Kepemimpinan di masjid bukan tentang siapa yang paling depan berbicara, melainkan siapa yang paling tulus melayani jamaah.”",
+    synopsis:
+      "Dokumentasi naskah kultum Ramadhan, materi khutbah Jum’at pilihan, serta pengalaman mengelola kegiatan kepemudaan remaja masjid.",
+    chapters: [
+      {
+        title: "Bab 1 — Pemuda yang Hatinya Terpaut dengan Masjid",
+        preview:
+          "Refleksi peran generasi muda dalam menghidupkan masjid dan lingkungan sekitar.",
+      },
+      {
+        title: "Bab 2 — Kumpulan Kultum Ramadhan Pilihan",
+        preview:
+          "Ringkasan materi tausiyah singkat yang disusun untuk jamaah masjid dan kajian rutin.",
+      },
+      {
+        title: "Bab 3 — Manajemen Kegiatan Kajian & Siaran Dakwah",
+        preview:
+          "Catatan teknis audio, siaran langsung, dan koordinasi acara dakwah.",
+      },
+    ],
+  },
+];

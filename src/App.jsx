@@ -8,12 +8,28 @@ import Projects from "./components/Projects";
 import ProjectDetailPage from "./components/ProjectDetailPage";
 import DesignGallerySection from "./components/DesignGallerySection";
 import Contact from "./components/Contact";
+import Books from "./components/Books";
+import BookDetailPage from "./components/BookDetailPage";
 import BackToTop from "./components/BackToTop";
 import IntroSplash from "./components/IntroSplash";
-import { PROFILE_DATA, PROJECTS_DATA } from "./data/portfolioData";
+import { PROFILE_DATA, PROJECTS_DATA, BOOKS_DATA } from "./data/portfolioData";
 
 const THEME_STORAGE_KEY = "portfolio-theme-preference";
-const SECTION_IDS = ["about", "skills", "achievements", "projects", "design-gallery", "contact"];
+const SECTION_IDS = [
+  "about",
+  "skills",
+  "achievements",
+  "projects",
+  "design-gallery",
+  "books",
+  "contact",
+];
+
+function findEntityFromHash(hash, prefix, list) {
+  if (!hash.startsWith(prefix) || !Array.isArray(list)) return null;
+  const id = hash.replace(prefix, "");
+  return list.find((item) => String(item.id) === id) ?? null;
+}
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
@@ -31,6 +47,7 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState("about");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedBook, setSelectedBook] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
 
   useEffect(() => {
@@ -47,9 +64,10 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Sinkronkan hash URL saat membuka/menutup halaman studi kasus
+  // Sinkronkan hash URL saat membuka/menutup halaman studi kasus proyek
   const handleSelectProject = useCallback((project) => {
     if (!project) return;
+    setSelectedBook(null);
     setSelectedProject(project);
     if (project.id) {
       window.location.hash = `project-${project.id}`;
@@ -68,6 +86,28 @@ export default function App() {
     });
   }, []);
 
+  // Sinkronkan hash URL saat membuka/menutup halaman pratinjau buku
+  const handleSelectBook = useCallback((book) => {
+    if (!book) return;
+    setSelectedProject(null);
+    setSelectedBook(book);
+    if (book.id) {
+      window.location.hash = `book-${book.id}`;
+    }
+  }, []);
+
+  const handleBackFromBook = useCallback(() => {
+    setSelectedBook(null);
+    if (window.location.hash.startsWith("#book-")) {
+      window.history.replaceState(null, "", "#books");
+    }
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.getElementById("books")?.scrollIntoView({ behavior: "smooth" });
+      }, 40);
+    });
+  }, []);
+
   const handleNavigateSection = useCallback(
     (sectionId) => {
       const scrollToTarget = () => {
@@ -81,9 +121,13 @@ export default function App() {
         }
       };
 
-      if (selectedProject) {
+      if (selectedProject || selectedBook) {
         setSelectedProject(null);
-        if (window.location.hash.startsWith("#project-")) {
+        setSelectedBook(null);
+        if (
+          window.location.hash.startsWith("#project-") ||
+          window.location.hash.startsWith("#book-")
+        ) {
           window.history.replaceState(null, "", `#${sectionId}`);
         }
         requestAnimationFrame(() => {
@@ -94,45 +138,35 @@ export default function App() {
 
       scrollToTarget();
     },
-    [selectedProject]
+    [selectedProject, selectedBook]
   );
 
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash;
       if (hash.startsWith("#project-")) {
-        const id = hash.replace("#project-", "");
-        const found = PROJECTS_DATA.find((p) => String(p.id) === id) ?? null;
-        setSelectedProject(found);
+        setSelectedBook(null);
+        setSelectedProject(findEntityFromHash(hash, "#project-", PROJECTS_DATA));
+      } else if (hash.startsWith("#book-")) {
+        setSelectedProject(null);
+        setSelectedBook(findEntityFromHash(hash, "#book-", BOOKS_DATA));
       } else {
         setSelectedProject(null);
+        setSelectedBook(null);
       }
     };
 
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, []);
-
-  useEffect(() => {
-    const onPopState = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith("#project-")) {
-        const id = hash.replace("#project-", "");
-        const found = PROJECTS_DATA.find((p) => String(p.id) === id) ?? null;
-        setSelectedProject(found);
-      } else {
-        setSelectedProject(null);
-      }
+    window.addEventListener("popstate", syncFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
     };
-
-    onPopState();
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
-    if (selectedProject) return;
+    if (selectedProject || selectedBook) return;
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 140;
@@ -167,7 +201,7 @@ export default function App() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [selectedProject]);
+  }, [selectedProject, selectedBook]);
 
   const showToast = useCallback((message) => {
     setToastMessage(message);
@@ -179,14 +213,31 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  const currentIndex = selectedProject
+  const currentProjectIndex = selectedProject
     ? PROJECTS_DATA.findIndex((p) => p.id === selectedProject.id)
     : -1;
-  const prevProject = currentIndex > 0 ? PROJECTS_DATA[currentIndex - 1] : null;
+  const prevProject =
+    currentProjectIndex > 0 ? PROJECTS_DATA[currentProjectIndex - 1] : null;
   const nextProject =
-    currentIndex >= 0 && currentIndex < PROJECTS_DATA.length - 1
-      ? PROJECTS_DATA[currentIndex + 1]
+    currentProjectIndex >= 0 && currentProjectIndex < PROJECTS_DATA.length - 1
+      ? PROJECTS_DATA[currentProjectIndex + 1]
       : null;
+
+  const booksList = Array.isArray(BOOKS_DATA) ? BOOKS_DATA : [];
+  const currentBookIndex = selectedBook
+    ? booksList.findIndex((b) => b.id === selectedBook.id)
+    : -1;
+  const prevBook = currentBookIndex > 0 ? booksList[currentBookIndex - 1] : null;
+  const nextBook =
+    currentBookIndex >= 0 && currentBookIndex < booksList.length - 1
+      ? booksList[currentBookIndex + 1]
+      : null;
+
+  const navActiveSection = selectedProject
+    ? "projects"
+    : selectedBook
+      ? "books"
+      : activeSection;
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
@@ -195,7 +246,7 @@ export default function App() {
       )}
 
       <Navbar
-        activeSection={selectedProject ? "projects" : activeSection}
+        activeSection={navActiveSection}
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         onNavigateSection={handleNavigateSection}
@@ -210,6 +261,14 @@ export default function App() {
             prevProject={prevProject}
             nextProject={nextProject}
           />
+        ) : selectedBook ? (
+          <BookDetailPage
+            book={selectedBook}
+            onBack={handleBackFromBook}
+            onSelectBook={handleSelectBook}
+            prevBook={prevBook}
+            nextBook={nextBook}
+          />
         ) : (
           <>
             <Hero onShowToast={showToast} />
@@ -218,6 +277,7 @@ export default function App() {
             <Achievements />
             <Projects onSelectProject={handleSelectProject} />
             <DesignGallerySection />
+            <Books onSelectBook={handleSelectBook} />
             <Contact onShowToast={showToast} />
           </>
         )}

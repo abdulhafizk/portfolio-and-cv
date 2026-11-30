@@ -52,10 +52,10 @@ export default function About() {
     ? PROFILE_DATA.aboutSummary
     : "Frontend developer dan antusias UI/UX yang berfokus menciptakan pengalaman digital yang mulus. Dengan kepekaan desain dan fondasi teknologi frontend yang kuat, saya berupaya mewujudkan ide-ide inovatif melalui antarmuka yang intuitif dan interaksi pengguna yang menarik.";
 
-  return (
+return (
     <section
       id="about"
-      className="border-t border-[var(--border-hairline)] py-20 sm:py-28"
+      className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header Bagian */}

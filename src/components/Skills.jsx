@@ -122,10 +122,10 @@ export default function Skills() {
     [groups, activeFilter]
   );
 
-  return (
+return (
     <section
       id="skills"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 py-20 sm:py-28"
+      className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header */}
