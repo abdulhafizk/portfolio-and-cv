@@ -635,26 +635,56 @@ export const BOOKS_DATA = [
       "“Teknologi seharusnya memperluas manfaat dakwah dan mempermudah amal, bukan mencuri kekhusyukan hati dari mengingat-Nya.”",
     synopsis:
       "Buku ini merangkum catatan-catatan reflektif tentang bagaimana menjaga keseimbangan antara mendalami dunia digital modern dengan tradisi keilmuan pesantren.",
-    chapters: [
+chapters: [
       {
-        title: "Bab 1 — Apa itu Pemrograman Komputer?",
+        title: "Bab 1 — Apa Itu Pemrograman Komputer?",
         preview:
-          "Pengertian Pemrograman, Sejarah Singkat, Hardware vs Software dan Contoh pemrograman di kehidupan sehari-haro.",
+          "Pengertian pemrograman, sejarah singkat pemrograman, hardware vs software, serta contoh program di kehidupan sehari-hari.",
       },
       {
-        title: "BAB 2 - MEMAHAMI BAHASA PEMROGRAMAN",
+        title: "Bab 2 — Memahami Bahasa Pemrograman",
         preview:
-          "Apa itu bahasa pemrograman, Bahasa tingkat rendah dan tingkat tinggi,",
+          "Apa itu bahasa pemrograman, bahasa tingkat rendah dan tinggi, bahasa populer (Python, C, JavaScript, dll.), serta bahasa yang cocok untuk pemula.",
       },
       {
-        title: "Bab 3 — Masjid sebagai Pusat Peradaban & Kolaborasi Pemuda",
+        title: "Bab 3 — Persiapan Sebelum Mulai Ngoding",
         preview:
-          "Catatan pengelolaan kegiatan remaja masjid, kajian, dan kerja tim yang berlandaskan ukhuwah.",
+          "Menginstal teks editor & IDE, mengenal command line dasar, struktur program sederhana, dan membuat program pertamamu.",
       },
       {
-        title: "Bab 4 — Merawat Hafalan di Tengah Kesibukan Proyek",
+        title: "Bab 4 — Dasar-Dasar Pemrograman",
         preview:
-          "Ritme murajaah harian dan kedisiplinan santri dalam menjaga hafalan di sela aktivitas belajar dan praktik.",
+          "Variabel dan tipe data, operator aritmatika dan logika, input & output, percabangan (if, else), perulangan (for, while), serta fungsi dan pemanggilan.",
+      },
+      {
+        title: "Bab 5 — Mini Proyek Pertamamu",
+        preview:
+          "Praktik membuat kalkulator sederhana, program tebak angka, dan penghitung luas bangun datar.",
+      },
+      {
+        title: "Bab 6 — Memahami Error dan Debugging",
+        preview:
+          "Jenis error (syntax, runtime, logic), cara menangani error, dan teknik debugging sederhana.",
+      },
+      {
+        title: "Bab 7 — Mengenal Pemrograman Web",
+        preview:
+          "Apa itu HTML dan CSS, JavaScript dasar untuk interaksi, serta membuat halaman web pertamamu.",
+      },
+      {
+        title: "Bab 8 — Kemana Setelah Ini",
+        preview:
+          "Sumber belajar lanjutan, proyek lanjutan yang bisa dicoba, dan mengenal dunia kerja programmer.",
+      },
+      {
+        title: "Bab 9 — Ngoding di Zaman AI: Apakah Manusia Masih Dibutuhkan?",
+        preview:
+          "Apa itu kecerdasan buatan (AI), apakah AI bisa ngoding, profesi programmer bakal lenyap?, cara berkembang dan bertahan di era AI, serta kesimpulan: menang bersama, bukan kalah oleh AI.",
+      },
+      {
+        title: "Lampiran",
+        preview:
+          "Kumpulan soal latihan, glosarium istilah pemrograman, serta daftar referensi dan sumber belajar.",
       },
     ],
   },
