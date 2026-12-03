@@ -3,6 +3,7 @@ import certKalibrasiKisr from "../assets/certificate/Abdul Hafizh Kustiawan_Kali
 import certKalibrasiPdf from "../assets/certificate/Abdul Hafizh Kustiawan_Kalibrasi_October 2025.pdf";
 import certSagawa from "../assets/certificate/Abdul Hafizh Kustiawan_SAGAWA 2026_13 November 2026 .png";
 import certPialastim from "../assets/certificate/Abdul Hafizh Kustiawan_Piala STIM 2026_28 November 2026.jpg";
+import clswinner from "../assets/certificate/Clasmeting Winner.jpeg";
 import heroImage from "../assets/potoku/fotoku.png";
 
 import { buildProject1Gallery } from "../utils/projectGalleryLoader";
@@ -171,7 +172,7 @@ export const SKILLS_DATA = [
     category: "Frontend",
     items: [
       { name: "HTML5 & CSS3", level: "Advanced" },
-      { name: "Tailwind CSS", level: "Advanced" },
+      { name: "Tailwind CSS", level: "Intermediate" },
       { name: "JavaScript (ES6+)", level: "Intermediate" },
       { name: "React", level: "Intermediate" },
       { name: "Vite", level: "Intermediate" },
@@ -191,14 +192,15 @@ export const SKILLS_DATA = [
     items: [
       { name: "Responsive Design", level: "Advanced" },
       { name: "Wireframing", level: "Intermediate" },
-      { name: "Figma", level: "Intermediate" },
       { name: "Design System", level: "Beginner" },
     ],
   },
   {
-    category: "Another Skills",
+    category: "Tools",
     items: [
       { name: "OBS", level: "Advanced" },
+      { name: "Figma", level: "Intermediate" },
+      { name: "Canva", level: "Intermediate" },
     ],
   },
 ];
@@ -528,8 +530,19 @@ export const PROJECTS_DATA = [
 ];
 
 export const ACHIEVEMENTS_DATA = [
-  {
+    {
     id: "ach-1",
+    kind: "Winner",
+    year: "2026",
+    title: "Hubbul Khoir Classmeting Gasal 26/27 - 2nd Place",
+    issuer: "Penyelenggara Hubbul Khoir Classmeting ",
+    summary:
+      "Foto Dokumentasi Clasmeting.",
+    image: clswinner,
+    credentialUrl: "",
+  },
+  {
+    id: "ach-2",
     kind: "Sertifikat",
     year: "2026",
     title: "IQT Fair 2026",
@@ -540,7 +553,7 @@ export const ACHIEVEMENTS_DATA = [
     credentialUrl: "",
   },
   {
-    id: "ach-2",
+    id: "ach-3",
     kind: "Sertifikat",
     year: "2026",
     title: "Kalibrasi X KISR Al Badr 2026",
@@ -551,7 +564,7 @@ export const ACHIEVEMENTS_DATA = [
     credentialUrl: "",
   },
   {
-    id: "ach-3",
+    id: "ach-4",
     kind: "Sertifikat",
     year: "2026",
     title: "SAGAWA 2026 - 3rd Place",
@@ -562,7 +575,7 @@ export const ACHIEVEMENTS_DATA = [
     credentialUrl: "",
   },
     {
-    id: "ach-4",
+    id: "ach-5",
     kind: "Sertifikat",
     year: "2026",
     title: "PIALA STIM 2026",
@@ -573,7 +586,7 @@ export const ACHIEVEMENTS_DATA = [
     credentialUrl: "",
   },
   {
-    id: "ach-5",
+    id: "ach-6",
     kind: "Sertifikat",
     year: "2025",
     title: "Kalibrasi October 2025",
@@ -635,7 +648,7 @@ export const BOOKS_DATA = [
       "“Teknologi seharusnya memperluas manfaat dakwah dan mempermudah amal, bukan mencuri kekhusyukan hati dari mengingat-Nya.”",
     synopsis:
       "Buku ini merangkum catatan-catatan reflektif tentang bagaimana menjaga keseimbangan antara mendalami dunia digital modern dengan tradisi keilmuan pesantren.",
-chapters: [
+    chapters: [
       {
         title: "Bab 1 — Apa Itu Pemrograman Komputer?",
         preview:
