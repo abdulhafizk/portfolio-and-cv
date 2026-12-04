@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -17,9 +17,29 @@ export default function BookDetailPage({
   prevBook,
   nextBook,
 }) {
+  const [pageVisible, setPageVisible] = useState(true);
+  const timerRef = useRef(null);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
+    setPageVisible(true);
   }, [book?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const transitionTo = useCallback((action) => {
+    if (typeof action !== "function") return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setPageVisible(false);
+    timerRef.current = setTimeout(() => {
+      action();
+      requestAnimationFrame(() => setPageVisible(true));
+    }, 180);
+  }, []);
 
   if (!book) return null;
 
@@ -28,12 +48,16 @@ export default function BookDetailPage({
   const chapters = Array.isArray(book.chapters) ? book.chapters : [];
 
   return (
-    <article className="mx-auto max-w-5xl px-5 pb-16 pt-20 sm:px-8 sm:pt-24">
+    <article
+      className={`mx-auto max-w-5xl px-5 pb-16 pt-20 transition-opacity duration-200 ease-out sm:px-8 sm:pt-24 ${
+        pageVisible ? "opacity-100" : "opacity-0"
+      }`}
+    >
       {/* Top Bar Navigasi Pratinjau */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
         <button
           type="button"
-          onClick={onBack}
+          onClick={() => transitionTo(onBack)}
           className="group/back inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:-translate-x-0.5 hover:border-amber-600/50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
         >
           <FiArrowLeft
@@ -215,7 +239,7 @@ export default function BookDetailPage({
           {prevBook ? (
             <button
               type="button"
-              onClick={() => onSelectBook?.(prevBook)}
+              onClick={() => transitionTo(() => onSelectBook?.(prevBook))}
               className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/50 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
@@ -236,7 +260,7 @@ export default function BookDetailPage({
           {nextBook ? (
             <button
               type="button"
-              onClick={() => onSelectBook?.(nextBook)}
+              onClick={() => transitionTo(() => onSelectBook?.(nextBook))}
               className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/50 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 sm:text-right"
             >
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)] sm:justify-end">

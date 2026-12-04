@@ -1,22 +1,54 @@
-import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
+import { useEffect, useRef, useState } from "react";
 
 export default function Reveal({
   children,
-  delay = 0,
-  threshold = 0.05,
-  rootMargin = "0px 0px -16px 0px",
   className = "",
+  delay = 0,
   as: Component = "div",
+  threshold = 0.12,
 }) {
-  const { ref, isVisible } = useRevealOnScroll({ threshold, rootMargin });
+  const ref = useRef(null);
+  const [state, setState] = useState("idle"); // "idle" | "in" | "out"
+  const hasEnteredRef = useRef(false);
 
-  const style = delay > 0 ? { animationDelay: `${delay}ms` } : undefined;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setState("in");
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          hasEnteredRef.current = true;
+          setState("in");
+        } else if (hasEnteredRef.current) {
+          setState("out");
+        }
+      },
+      {
+        threshold,
+        rootMargin: "0px 0px -24px 0px",
+      }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  const stateClass =
+    state === "in"
+      ? "fade-section--visible"
+      : state === "out"
+        ? "fade-section--exit"
+        : "";
 
   return (
     <Component
       ref={ref}
-      style={style}
-      className={`${isVisible ? "reveal-visible" : "reveal-hidden"} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`fade-section ${stateClass} ${className}`}
     >
       {children}
     </Component>

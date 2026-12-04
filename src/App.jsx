@@ -271,7 +271,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero onShowToast={showToast} />
+            <Hero onShowToast={showToast} introDone={!showIntro} />
             <About />
             <Skills />
             <Achievements />
