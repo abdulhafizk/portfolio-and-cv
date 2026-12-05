@@ -32,10 +32,12 @@ export default function Hero({ onShowToast, introDone = true }) {
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      // Mulai memudar setelah scroll > 120px, dan habis di sekitar 520px
       const fadeStart = 120;
       const fadeEnd = 520;
-      const progress = Math.min(1, Math.max(0, (y - fadeStart) / (fadeEnd - fadeStart)));
+      const progress = Math.min(
+        1,
+        Math.max(0, (y - fadeStart) / (fadeEnd - fadeStart))
+      );
       setScrollFade(1 - progress);
     };
 
@@ -100,13 +102,14 @@ export default function Hero({ onShowToast, introDone = true }) {
       }}
       className="relative mx-auto max-w-6xl overflow-x-clip px-5 pb-20 pt-14 transition-[opacity,transform] duration-150 ease-out sm:px-8 sm:pt-20 lg:pb-28"
     >
+      {/* Aksen cahaya ambient rapi: hangat di kiri-atas, hijau tipis & terukur di area kanan-bawah */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 -z-10 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl dark:bg-amber-400/10"
+        className="pointer-events-none absolute -top-28 left-1/4 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.11)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(251,191,36,0.09)_0%,transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-16 -z-10 h-64 w-64 rounded-full bg-emerald-500/8 blur-3xl dark:bg-emerald-400/8"
+        className="pointer-events-none absolute bottom-4 right-8 -z-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.06)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(52,211,153,0.06)_0%,transparent_72%)]"
       />
 
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">

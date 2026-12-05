@@ -527,6 +527,109 @@ export const PROJECTS_DATA = [
       ],
     },
   },
+    { // Website Artikel Ust Abu Zakariya Sutrisno
+    id: "hk-academy-news-portal",
+    categories: ["Aplikasi Web", "Mobile App", "Wordpress"],
+    title: "Website Artikel Ust Abu Zakariya Sutrisno",
+    summary:
+      "Website resmi untuk menampilkan artikel, kajian, dan informasi terkait Ust Abu Zakariya Sutrisno.",
+    image: "",
+    gallery: [],
+    techStack: [
+      "WordPress",
+      "News Magazine X",
+      "Elementor & Pro",
+      "LiteSpeed Cache",
+      "All in One SEO",
+      "Contact Form 7",
+      "Site Kit & MonsterInsights",
+      "Hostinger",
+    ],
+    techStackGroups: [
+      {
+        group: "CMS, Tema & Hosting",
+        items: [
+          {
+            name: "WordPress",
+            detail: "CMS utama pengelolaan artikel, kategori, komentar, dan halaman unduhan e-book.",
+          },
+          {
+            name: "News Magazine X & News Magazine X Core",
+            detail: "Tema utama portal artikel/majalah digital beserta plugin inti tema dan impor konten demo (One Click Demo Content Import by WP Royal).",
+          },
+          {
+            name: "Hostinger & Plugin Hostinger",
+            detail: "Lingkungan hosting dengan integrasi Hostinger AI, Hostinger Hub, Hostinger Reach, dan Hostinger Tools.",
+          },
+        ],
+      },
+      {
+        group: "Page Builder & Desain Visual",
+        items: [
+          {
+            name: "Elementor (v4.4.1) & Elementor Pro (v4.4.0)",
+            detail: "Visual page builder drag-and-drop dan Theme Builder untuk menyusun tata letak halaman kustom yang responsif.",
+          },
+          {
+            name: "Web Accessibility (WCAG Scanning & Widget)",
+            detail: "Dukungan aksesibilitas web seperti pengaturan ukuran teks, mode kontras, penyorotan tautan, dan pernyataan aksesibilitas.",
+          },
+          {
+            name: "YouTube Live",
+            detail: "Menampilkan siaran langsung kanal YouTube terkait langsung di halaman situs.",
+          },
+        ],
+      },
+      {
+        group: "Performa, SEO & Analitik",
+        items: [
+          {
+            name: "LiteSpeed Cache (v7.9.3)",
+            detail: "Page caching dan optimasi performa situs berbasis LiteSpeed.",
+          },
+          {
+            name: "All in One SEO (v5.0.5.1) & Broken Link Checker by AIOSEO (v1.3.1)",
+            detail: "Optimasi SEO on-page, XML sitemap, serta pemantauan tautan internal/eksternal yang rusak.",
+          },
+          {
+            name: "Site Kit by Google (v1.191.0) & MonsterInsights (v11.3.0)",
+            detail: "Integrasi metrik trafik, pencarian, dan perilaku pengunjung melalui layanan Google.",
+          },
+        ],
+      },
+      {
+        group: "Formulir, Engagement & Log Aktivitas",
+        items: [
+          {
+            name: "Contact Form 7 (v6.2.5)",
+            detail: "Pengelolaan formulir kontak pengunjung.",
+          },
+          {
+            name: "MC4WP: Mailchimp for WordPress (v4.15.0) & OptinMonster (v2.17.1)",
+            detail: "Pengelolaan pendaftaran buletin/email serta pop-up dan form engagement pembaca.",
+          },
+          {
+            name: "Simple History (v5.36.0)",
+            detail: "Pencatatan riwayat aktivitas dan perubahan yang terjadi di panel admin WordPress.",
+          },
+        ],
+      },
+    ],
+    liveUrl: "https://example.com",
+    repoUrl: "https://github.com/username-kamu/finance-ui",
+    caseStudy: {
+      challenge:
+        "Pengelola konten dan pembaca membutuhkan portal artikel, faedah Qur'aniyah, naskah khutbah, serta unduhan e-book yang tertata rapi per kategori, mudah ditemukan di mesin pencari, tetap cepat diakses, serta ramah bagi berbagai pengguna.",
+      solution:
+        "Membangun dan mengonfigurasi situs berbasis WordPress di Hostinger dengan tema News Magazine X dan Elementor Pro, dipadukan dengan LiteSpeed Cache, All in One SEO, Google Site Kit/MonsterInsights, formulir & newsletter, serta widget aksesibilitas WCAG.",
+      highlights: [
+        "Pengelolaan artikel, kategori kajian/khutbah, komentar, dan halaman unduhan e-book secara terstruktur di WordPress",
+        "Penyusunan halaman kustom responsif menggunakan Elementor & Elementor Pro serta tema News Magazine X",
+        "Optimasi kecepatan muat halaman dengan LiteSpeed Cache dan pemantauan SEO serta trafik lewat All in One SEO, Site Kit, dan MonsterInsights",
+        "Integrasi formulir kontak (Contact Form 7), pendaftaran buletin/pop-up (MC4WP & OptinMonster), aksesibilitas WCAG, serta pencatatan log admin (Simple History)",
+      ],
+    },
+  },
 ];
 
 export const ACHIEVEMENTS_DATA = [
