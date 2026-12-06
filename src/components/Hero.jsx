@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   FiArrowRight,
   FiCopy,
@@ -9,42 +9,13 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 import { PROFILE_DATA } from "../data/portfolioData";
+import Reveal from "./Reveal";
 
 const DEFAULT_DESCRIPTION =
   "Mengembangkan aplikasi web modern yang cepat, responsif, dan terstruktur dengan perhatian pada detail antarmuka, keterbacaan tipografi, serta alur interaksi yang nyaman di berbagai perangkat.";
 
 export default function Hero({ onShowToast, introDone = true }) {
   const [copied, setCopied] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(false);
-  const [scrollFade, setScrollFade] = useState(1);
-
-  // Fade-in baru berjalan setelah IntroSplash selesai
-  useEffect(() => {
-    if (!introDone) {
-      setHeroVisible(false);
-      return undefined;
-    }
-    const id = requestAnimationFrame(() => setHeroVisible(true));
-    return () => cancelAnimationFrame(id);
-  }, [introDone]);
-
-  // Fade-out halus saat user scroll ke bawah menjauh dari Hero
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      const fadeStart = 120;
-      const fadeEnd = 520;
-      const progress = Math.min(
-        1,
-        Math.max(0, (y - fadeStart) / (fadeEnd - fadeStart))
-      );
-      setScrollFade(1 - progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const email = PROFILE_DATA?.email || "";
   const availabilityText =
@@ -82,25 +53,10 @@ export default function Hero({ onShowToast, introDone = true }) {
     }
   };
 
-  const revealStyle = (delayMs) => ({
-    transitionDelay: heroVisible ? `${delayMs}ms` : "0ms",
-  });
-
-  const revealClass = () =>
-    `transition-all duration-700 ease-out ${
-      heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-    }`;
-
-  const scrollOutY = Math.round((1 - scrollFade) * -28);
-
   return (
     <section
       id="hero"
-      style={{
-        opacity: scrollFade,
-        transform: `translateY(${scrollOutY}px)`,
-      }}
-      className="relative mx-auto max-w-6xl overflow-x-clip px-5 pb-20 pt-14 transition-[opacity,transform] duration-150 ease-out sm:px-8 sm:pt-20 lg:pb-28"
+      className="relative mx-auto max-w-6xl overflow-x-clip px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28"
     >
       {/* Aksen cahaya ambient rapi: hangat di kiri-atas, hijau tipis & terukur di area kanan-bawah */}
       <div
@@ -115,18 +71,19 @@ export default function Hero({ onShowToast, introDone = true }) {
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Kolom Kiri: Editorial Headline, Deskripsi & CTA */}
         <div className="space-y-7 lg:col-span-7">
-          <div
-            style={revealStyle(0)}
-            className={`${revealClass()} inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-emerald-500/40`}
+          <Reveal
+            delay={0}
+            enabled={introDone}
+            className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-emerald-500/40"
           >
             <span
               className="h-2 w-2 rounded-full bg-emerald-500"
               aria-hidden="true"
             />
             <span>{availabilityText}</span>
-          </div>
+          </Reveal>
 
-          <div style={revealStyle(90)} className={`${revealClass()} space-y-4`}>
+          <Reveal delay={80} enabled={introDone} className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
               {PROFILE_DATA.role}
             </p>
@@ -139,11 +96,12 @@ export default function Hero({ onShowToast, introDone = true }) {
             <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]">
               {heroDescription}
             </p>
-          </div>
+          </Reveal>
 
-          <div
-            style={revealStyle(180)}
-            className={`${revealClass()} flex flex-wrap items-center gap-3.5 pt-1`}
+          <Reveal
+            delay={180}
+            enabled={introDone}
+            className="flex flex-wrap items-center gap-3.5 pt-1"
           >
             <button
               type="button"
@@ -172,12 +130,13 @@ export default function Hero({ onShowToast, introDone = true }) {
             >
               <span>Hubungi Saya</span>
             </button>
-          </div>
+          </Reveal>
 
           {socials.length > 0 && (
-            <div
-              style={revealStyle(250)}
-              className={`${revealClass()} flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-5`}
+            <Reveal
+              delay={260}
+              enabled={introDone}
+              className="flex flex-wrap items-center gap-4 border-t border-[var(--border-hairline)] pt-5"
             >
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
                 Kanal
@@ -197,14 +156,15 @@ export default function Hero({ onShowToast, introDone = true }) {
                   />
                 </a>
               ))}
-            </div>
+            </Reveal>
           )}
         </div>
 
         {/* Kolom Kanan: Bingkai Visual + Kartu Status Mengambang */}
-        <div
-          style={revealStyle(160)}
-          className={`${revealClass()} relative pb-8 sm:pb-10 lg:col-span-5`}
+        <Reveal
+          delay={120}
+          enabled={introDone}
+          className="relative pb-8 sm:pb-10 lg:col-span-5"
         >
           <div className="group/frame overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 shadow-xs transition-colors duration-250 hover:border-amber-600/35 sm:p-3">
             <div className="aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)]/70 bg-[var(--bg-subtle)]">
@@ -318,7 +278,7 @@ export default function Hero({ onShowToast, introDone = true }) {
               </p>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

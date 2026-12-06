@@ -6,6 +6,7 @@ export default function Reveal({
   delay = 0,
   as: Component = "div",
   threshold = 0.12,
+  enabled = true,
 }) {
   const ref = useRef(null);
   const [state, setState] = useState("idle"); // "idle" | "in" | "out"
@@ -13,6 +14,11 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
+    if (!enabled) {
+      hasEnteredRef.current = false;
+      return undefined;
+    }
+
     if (!el || typeof IntersectionObserver === "undefined") {
       setState("in");
       return undefined;
@@ -35,7 +41,7 @@ export default function Reveal({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [enabled, threshold]);
 
   const stateClass =
     state === "in"
