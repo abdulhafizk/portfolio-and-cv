@@ -527,23 +527,16 @@ export const PROJECTS_DATA = [
       ],
     },
   },
-    { // Website Artikel Ust Abu Zakariya Sutrisno
+    { // Website Berita Kampus HK Academy
     id: "hk-academy-news-portal",
-    categories: ["Aplikasi Web", "Mobile App", "Wordpress"],
-    title: "Website Artikel Ust Abu Zakariya Sutrisno",
+    categories: ["Aplikasi Web", "Mobile App", ],
+    title: "Website Berita Kampus HK Academy",
     summary:
-      "Website resmi untuk menampilkan artikel, kajian, dan informasi terkait Ust Abu Zakariya Sutrisno.",
+      "Website resmi untuk menampilkan artikel, kajian, dan informasi terkait HK Akademy",
     image: "",
     gallery: [],
     techStack: [
-      "WordPress",
-      "News Magazine X",
-      "Elementor & Pro",
-      "LiteSpeed Cache",
-      "All in One SEO",
-      "Contact Form 7",
-      "Site Kit & MonsterInsights",
-      "Hostinger",
+      "...",
     ],
     techStackGroups: [
       {
@@ -615,18 +608,15 @@ export const PROJECTS_DATA = [
         ],
       },
     ],
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com/username-kamu/finance-ui",
+    liveUrl: "",
+    repoUrl: "",
     caseStudy: {
       challenge:
-        "Pengelola konten dan pembaca membutuhkan portal artikel, faedah Qur'aniyah, naskah khutbah, serta unduhan e-book yang tertata rapi per kategori, mudah ditemukan di mesin pencari, tetap cepat diakses, serta ramah bagi berbagai pengguna.",
+        "",
       solution:
-        "Membangun dan mengonfigurasi situs berbasis WordPress di Hostinger dengan tema News Magazine X dan Elementor Pro, dipadukan dengan LiteSpeed Cache, All in One SEO, Google Site Kit/MonsterInsights, formulir & newsletter, serta widget aksesibilitas WCAG.",
+        "",
       highlights: [
-        "Pengelolaan artikel, kategori kajian/khutbah, komentar, dan halaman unduhan e-book secara terstruktur di WordPress",
-        "Penyusunan halaman kustom responsif menggunakan Elementor & Elementor Pro serta tema News Magazine X",
-        "Optimasi kecepatan muat halaman dengan LiteSpeed Cache dan pemantauan SEO serta trafik lewat All in One SEO, Site Kit, dan MonsterInsights",
-        "Integrasi formulir kontak (Contact Form 7), pendaftaran buletin/pop-up (MC4WP & OptinMonster), aksesibilitas WCAG, serta pencatatan log admin (Simple History)",
+        "",
       ],
     },
   },
