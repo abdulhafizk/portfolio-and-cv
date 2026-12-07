@@ -7,7 +7,8 @@ const NAV_LINKS = [
   { id: "skills", label: "Keahlian" },
   { id: "achievements", label: "Pencapaian" },
   { id: "projects", label: "Proyek" },
-  { id: "design-gallery", label: "Galeri Desain" },
+  { id: "books", label: "Buku" },
+  { id: "design-gallery", label: "Gallery" },
   { id: "contact", label: "Kontak" },
 ];
 

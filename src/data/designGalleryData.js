@@ -1,5 +1,8 @@
 
-import desain1 from "../assets/certificate/Abdul Hafizh Kustiawan_IQT Fair 2026_5 November 2026.jpg";
+import desain1 from "../assets/gallery/logo_hazzwayanstd.png"; // Ganti dengan path gambar desainmu
+import desain2 from "../assets/gallery/landing_page.png";
+
+
 
 export const DESIGN_CATEGORIES = [
   "Semua",
@@ -11,32 +14,33 @@ export const DESIGN_CATEGORIES = [
 export const DESIGN_GALLERY_ITEMS = [
   {
     id: "design-1",
-    title: "Eksplorasi Antarmuka Dashboard & Kajian",
-    category: "UI/UX & Web",
-    year: "2026",
+    title: "Brand Logo Hazzwayan Studio",
+    category: "Logo",
+    year: "2024",
     tool: "Figma",
     description:
-      "Rancangan layout kartu, hierarki tipografi, dan alur navigasi antarmuka yang bersih dan mudah dibaca.",
+      "Design logo untuk Hazzwayan Studio, sebuah studio kreatif yang fokus pada desain grafis dan branding.",
     image: desain1, // isi dengan import gambar desainmu
   },
-  {
+    {
     id: "design-2",
-    title: "Desain Flyer & Publikasi Kegiatan",
-    category: "Poster & Publikasi",
-    year: "2026",
-    tool: "Figma / Canva",
-    description:
-      "Eksplorasi komposisi visual, kontras warna, dan penekanan informasi utama untuk kebutuhan publikasi acara.",
-    image: "", // isi dengan import gambar desainmu
-  },
-  {
-    id: "design-3",
-    title: "Komponen & Sistem Visual Identitas",
-    category: "Grafis & Identitas",
-    year: "2026",
+    title: "Landing Page Design",
+    category: "UI/UX & Web",
+    year: "2024",
     tool: "Figma",
     description:
-      "Studi konsistensi gaya visual, badge, dan elemen grafis pendukung untuk kebutuhan brand atau kegiatan.",
-    image: "", // isi dengan import gambar desainmu
+      "Design landing page untuk website perusahaan teknologi, menekankan pada pengalaman pengguna yang intuitif dan responsif.",
+    image: desain2, // isi dengan import gambar desainmu
   },
+    {
+    id: "design-3",
+    title: "Poster Kajian Ust Abu Zakariya",
+    category: "Poster & Publikasi",
+    year: "2025",
+    tool: "Figma",
+    description:
+      "Design poster untuk acara kajian yang diadakan oleh Ust Abu Zakariya, menampilkan informasi acara dengan visual yang menarik.",
+    image: desain3, // isi dengan import gambar desainmu
+  },
+
 ];

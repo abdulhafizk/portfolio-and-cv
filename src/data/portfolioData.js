@@ -9,6 +9,7 @@ import heroImage from "../assets/potoku/fotoku.png";
 import { buildProject1Gallery } from "../utils/projectGalleryLoader";
 import { buildProject2Gallery } from "../utils/projectGalleryLoader";
 
+
 const project1Gallery = buildProject1Gallery({
   // Opsional: isi hanya jika ada nama file yang caption-nya ingin kamu kustomisasi
   // "Dashboard1.jpg": "Tampilan utama dashboard & ringkasan harian",
@@ -206,7 +207,7 @@ export const SKILLS_DATA = [
 ];
 
 export const PROJECTS_DATA = [
-  { // Command Center Pribadi
+    { // Command Center Pribadi
     id: "command-center-pribadi",
     categories: ["Aplikasi Web","Mobile App",],
     title: "Command Center Pribadi",
@@ -309,7 +310,7 @@ export const PROJECTS_DATA = [
       ],
     },
   },
-  { // Library Tap System
+    { // Library Tap System
     id: "library-tap-system",
     categories: ["Aplikasi Web", "Mobile App",],
     title: "Library Tap System - Presensi & Perpustakaan Digital Santri",
@@ -424,7 +425,7 @@ export const PROJECTS_DATA = [
       ],
     },
   },
-  { // Website Artikel Ust Abu Zakariya Sutrisno
+    { // Website Artikel Ust Abu Zakariya Sutrisno
     id: "website-artikel-ust-abu-zakariya-sutrisno",
     categories: ["Aplikasi Web", "Mobile App", "Wordpress"],
     title: "Website Artikel Ust Abu Zakariya Sutrisno",
@@ -607,6 +608,99 @@ export const PROJECTS_DATA = [
           },
         ],
       },
+    ],
+    liveUrl: "",
+    repoUrl: "",
+    caseStudy: {
+      challenge:
+        "",
+      solution:
+        "",
+      highlights: [
+        "",
+      ],
+    },
+  },
+      { // Personal Asistent
+    id: "personal-assistant",
+    categories: ["Aplikasi Web", "Mobile App", ],
+    title: "Website Personal Asistent",
+    summary:
+      "Website untuk menugaskan asisten pribadi berbasis AI yang dapat membantu dalam berbagai tugas sehari-hari.",
+    image: "",
+    gallery: [],
+    techStack: [
+      "...",
+    ],
+    techStackGroups: [
+      // {
+      //   group: "CMS, Tema & Hosting",
+      //   items: [
+      //     {
+      //       name: "WordPress",
+      //       detail: "CMS utama pengelolaan artikel, kategori, komentar, dan halaman unduhan e-book.",
+      //     },
+      //     {
+      //       name: "News Magazine X & News Magazine X Core",
+      //       detail: "Tema utama portal artikel/majalah digital beserta plugin inti tema dan impor konten demo (One Click Demo Content Import by WP Royal).",
+      //     },
+      //     {
+      //       name: "Hostinger & Plugin Hostinger",
+      //       detail: "Lingkungan hosting dengan integrasi Hostinger AI, Hostinger Hub, Hostinger Reach, dan Hostinger Tools.",
+      //     },
+      //   ],
+      // },
+      // {
+      //   group: "Page Builder & Desain Visual",
+      //   items: [
+      //     {
+      //       name: "Elementor (v4.4.1) & Elementor Pro (v4.4.0)",
+      //       detail: "Visual page builder drag-and-drop dan Theme Builder untuk menyusun tata letak halaman kustom yang responsif.",
+      //     },
+      //     {
+      //       name: "Web Accessibility (WCAG Scanning & Widget)",
+      //       detail: "Dukungan aksesibilitas web seperti pengaturan ukuran teks, mode kontras, penyorotan tautan, dan pernyataan aksesibilitas.",
+      //     },
+      //     {
+      //       name: "YouTube Live",
+      //       detail: "Menampilkan siaran langsung kanal YouTube terkait langsung di halaman situs.",
+      //     },
+      //   ],
+      // },
+      // {
+      //   group: "Performa, SEO & Analitik",
+      //   items: [
+      //     {
+      //       name: "LiteSpeed Cache (v7.9.3)",
+      //       detail: "Page caching dan optimasi performa situs berbasis LiteSpeed.",
+      //     },
+      //     {
+      //       name: "All in One SEO (v5.0.5.1) & Broken Link Checker by AIOSEO (v1.3.1)",
+      //       detail: "Optimasi SEO on-page, XML sitemap, serta pemantauan tautan internal/eksternal yang rusak.",
+      //     },
+      //     {
+      //       name: "Site Kit by Google (v1.191.0) & MonsterInsights (v11.3.0)",
+      //       detail: "Integrasi metrik trafik, pencarian, dan perilaku pengunjung melalui layanan Google.",
+      //     },
+      //   ],
+      // },
+      // {
+      //   group: "Formulir, Engagement & Log Aktivitas",
+      //   items: [
+      //     {
+      //       name: "Contact Form 7 (v6.2.5)",
+      //       detail: "Pengelolaan formulir kontak pengunjung.",
+      //     },
+      //     {
+      //       name: "MC4WP: Mailchimp for WordPress (v4.15.0) & OptinMonster (v2.17.1)",
+      //       detail: "Pengelolaan pendaftaran buletin/email serta pop-up dan form engagement pembaca.",
+      //     },
+      //     {
+      //       name: "Simple History (v5.36.0)",
+      //       detail: "Pencatatan riwayat aktivitas dan perubahan yang terjadi di panel admin WordPress.",
+      //     },
+      //   ],
+      // },
     ],
     liveUrl: "",
     repoUrl: "",

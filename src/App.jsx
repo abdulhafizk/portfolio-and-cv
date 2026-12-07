@@ -276,8 +276,8 @@ export default function App() {
             <Skills />
             <Achievements />
             <Projects onSelectProject={handleSelectProject} />
-            <DesignGallerySection />
             <Books onSelectBook={handleSelectBook} />
+            <DesignGallerySection />
             <Contact onShowToast={showToast} />
           </>
         )}
