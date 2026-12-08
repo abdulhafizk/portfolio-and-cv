@@ -151,3 +151,20 @@ body::-webkit-scrollbar {
     transition: none !important;
   }
 }
+
+.no-download-media,
+.no-download-media img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

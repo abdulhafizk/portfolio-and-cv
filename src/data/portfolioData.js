@@ -66,7 +66,7 @@ export const EXPERIENCE_DATA = [
     highlights: [
       "Mengelola kebutuhan audio dan operasional teknis untuk kegiatan kajian serta siaran langsung masjid.",
       "Live kajian menggunakan beberapa platform streaming. YouTube, Facebook, Instagram.",
-      "Khatib shalat jum'at, Imam shalat wajib, Kultum ramadhan di masjid kampung",
+      "Khatib shalat jum'at, Imam shalat wajib, Kultum ramadhan di masjid sekitar pondok pesantren.",
     ],
   },
     {
@@ -78,7 +78,7 @@ export const EXPERIENCE_DATA = [
     description:
       "",
     highlights: [
-      "Mengurus Website Pribadi Ust Abu Zakariya",
+      "Mengurus Website Artikel Pribadi Ust Abu Zakariya",
       "dan lain sebagainya",
     ],
   },
@@ -91,8 +91,9 @@ export const EXPERIENCE_DATA = [
     description:
       "",
     highlights: [
-      "Mengurus Website Pribadi Ust Abu Zakariya",
-      "Mengurus Kajian Ust Abu Zakariya",
+      "Ast. Pengampu Halaqoh Tahfidz",
+      "Pendataan Hafalan Santri",
+      "dan lain sebagainya",
     ],
   },
   {
@@ -145,7 +146,7 @@ export const EDUCATION_DATA = [
     highlights: [
       "Mengikuti berbagai kegiatan ekstrakurikuler dan lomba akademik",
       "Mengikuti program pengembangan karakter dan kepemimpinan di lingkungan pesantren",
-      "Mengikuti program hafalan Al-Qur'an 30 Juz",
+      "Menyelesaikan hafalan Al-Qur'an 30 Juz",
       "Mengkuiti beberapa perlombaan tingkat daerah",
     ],
   },
@@ -161,7 +162,7 @@ export const EDUCATION_DATA = [
     highlights: [
       "Mengikuti berbagai kegiatan ekstrakurikuler dan lomba akademik",
       "Membangun fondasi pendidikan yang kuat untuk jenjang pendidikan selanjutnya",
-      "Mengikuti program hafalan Al-Qur'an 10 Juz",
+      "Menyelesaikan hafalan Al-Qur'an 10 Juz",
     ],
   },
 ];
@@ -824,7 +825,7 @@ export const BOOKS_DATA = [
     featured: true,
     title: "Mengenal Pemrograman Komputer - Panduan Dasar untuk Pemula",
     subtitle:
-      "Refleksi seorang santri dan pembelajar teknologi tentang adab, fokus, dan keberkahan ilmu.",
+      "Buku ini membahas dasar-dasar pemrograman komputer, mulai dari pengenalan bahasa pemrograman hingga proyek mini untuk pemula.",
     category: "Teknologi",
     year: "2026",
     pages: "200 Halaman +_",
@@ -834,7 +835,7 @@ export const BOOKS_DATA = [
     quote:
       "“Teknologi seharusnya memperluas manfaat dakwah dan mempermudah amal, bukan mencuri kekhusyukan hati dari mengingat-Nya.”",
     synopsis:
-      "Buku ini merangkum catatan-catatan reflektif tentang bagaimana menjaga keseimbangan antara mendalami dunia digital modern dengan tradisi keilmuan pesantren.",
+      "Buku ini membahas dasar-dasar pemrograman komputer, mulai dari pengenalan bahasa pemrograman hingga proyek mini untuk pemula. Dengan pendekatan yang mudah dipahami, buku ini cocok bagi siapa saja yang ingin memulai perjalanan mereka dalam dunia pemrograman.",
     chapters: [
       {
         title: "Bab 1 — Apa Itu Pemrograman Komputer?",
@@ -888,72 +889,124 @@ export const BOOKS_DATA = [
       },
     ],
   },
-  // {
-  //   id: "antarmuka-yang-tenang",
-  //   featured: false,
-  //   title: "Antarmuka yang Tenang",
-  //   subtitle:
-  //     "Catatan praktis merancang UI/UX yang bersih, manusiawi, dan tidak melelahkan mata.",
-  //   category: "Desain & Teknologi",
-  //   year: "2026",
-  //   pages: "128 Halaman",
-  //   status: "Belum Terbit",
-  //   coverBg: "from-zinc-800 via-zinc-900 to-black",
-  //   coverTag: "NASKAH BUKU • DRAFT 75%",
-  //   quote:
-  //     "“Desain yang baik tidak berteriak meminta perhatian; ia menuntun pengguna dengan tenang menuju tujuannya.”",
-  //   synopsis:
-  //     "Panduan ringkas mengenai prinsip hierarki visual, pemilihan tipografi editorial, sistem warna yang nyaman, serta implementasi komponen frontend.",
-  //   chapters: [
-  //     {
-  //       title: "Bab 1 — Mengapa Banyak Antarmuka Terasa Bising?",
-  //       preview:
-  //         "Mengenali elemen visual berlebihan, kotak berlebih, dan alur yang membingungkan pengguna.",
-  //     },
-  //     {
-  //       title: "Bab 2 — Tipografi, Spasi, dan Ritme Membaca",
-  //       preview:
-  //         "Mengatur ukuran huruf, jarak baris, dan ruang kosong agar konten mudah dipindai.",
-  //     },
-  //     {
-  //       title: "Bab 3 — Membangun Design Token yang Konsisten",
-  //       preview:
-  //         "Menjaga keselarasan warna, border, dan status komponen dari desain menuju kode.",
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "jejak-langkah-serambi-masjid",
-  //   featured: false,
-  //   title: "Jejak Langkah di Serambi Masjid",
-  //   subtitle:
-  //     "Kumpulan khutbah singkat, kultum Ramadhan, dan catatan kepemimpinan remaja masjid.",
-  //   category: "Catatan Pesantren",
-  //   year: "2024",
-  //   pages: "112 Halaman",
-  //   status: "Terbit",
-  //   coverBg: "from-[#2B3D34] via-[#1F2E27] to-[#121C17]",
-  //   coverTag: "ANTOLOGI CATATAN",
-  //   quote:
-  //     "“Kepemimpinan di masjid bukan tentang siapa yang paling depan berbicara, melainkan siapa yang paling tulus melayani jamaah.”",
-  //   synopsis:
-  //     "Dokumentasi naskah kultum Ramadhan, materi khutbah Jum’at pilihan, serta pengalaman mengelola kegiatan kepemudaan remaja masjid.",
-  //   chapters: [
-  //     {
-  //       title: "Bab 1 — Pemuda yang Hatinya Terpaut dengan Masjid",
-  //       preview:
-  //         "Refleksi peran generasi muda dalam menghidupkan masjid dan lingkungan sekitar.",
-  //     },
-  //     {
-  //       title: "Bab 2 — Kumpulan Kultum Ramadhan Pilihan",
-  //       preview:
-  //         "Ringkasan materi tausiyah singkat yang disusun untuk jamaah masjid dan kajian rutin.",
-  //     },
-  //     {
-  //       title: "Bab 3 — Manajemen Kegiatan Kajian & Siaran Dakwah",
-  //       preview:
-  //         "Catatan teknis audio, siaran langsung, dan koordinasi acara dakwah.",
-  //     },
-  //   ],
-  // },
+   {
+    id: "belajar-html-dari-nol-sampai-expert",
+    featured: false,
+    title: "Belajar HTML dari Nol sampai Expert",
+    subtitle:
+      "Panduan terstruktur menyusun fondasi markup HTML yang bersih, semantik, aksesibel, dan siap dipadukan dengan antarmuka modern.",
+    category: "Desain & Teknologi",
+    year: "2026",
+    pages: "353 Halaman",
+    status: "Belum Terbit",
+    coverBg: "from-zinc-800 via-zinc-900 to-black",
+    coverTag: "NASKAH BUKU • DRAFT 75%",
+    quote:
+      "“Struktur dokumen yang rapi dan tenang adalah pondasi terbaik sebelum antarmuka tampil hidup di hadapan pengguna.”",
+    synopsis:
+      "Disusun bertahap dari pengenalan HTML, struktur dokumen, elemen teks, media, formulir, semantik HTML5, aksesibilitas, SEO, hingga integrasi CSS/JS, API browser, keamanan dasar, dan proyek akhir.",
+    chapters: [
+      {
+        title: "Bab 1 — Pengenalan HTML",
+        preview:
+          "Apa itu HTML, sejarah singkat HTML, cara kerja HTML di browser, serta persiapan tools sebelum mulai menulis kode.",
+      },
+      {
+        title: "Bab 2 — Struktur Dasar HTML",
+        preview:
+          "Memahami doctype dan elemen <html>, bagian <head>, bagian <body>, serta penggunaan meta tag dasar.",
+      },
+      {
+        title: "Bab 3 — Teks dan Format Dasar",
+        preview:
+          "Penggunaan heading <h1>–<h6>, paragraf <p>, format teks (bold, italic, underline), dan penulisan komentar.",
+      },
+      {
+        title: "Bab 4 — Link dan Gambar",
+        preview:
+          "Membuat hyperlink dasar, anchor dalam halaman, menyisipkan gambar, serta mengatur atribut alt, width, dan height.",
+      },
+      {
+        title: "Bab 5 — Daftar (List)",
+        preview:
+          "Menyusun informasi menggunakan ordered list <ol>, unordered list <ul>, dan description list <dl>.",
+      },
+      {
+        title: "Bab 6 — Tabel",
+        preview:
+          "Membuat tabel sederhana, mengatur header, baris, dan kolom, serta penggabungan sel dengan colspan dan rowspan.",
+      },
+      {
+        title: "Bab 7 — Formulir",
+        preview:
+          "Menggunakan input teks dan password, checkbox dan radio button, dropdown <select> dan textarea, serta tombol dan atribut form.",
+      },
+      {
+        title: "Bab 8 — Semantic HTML5",
+        preview:
+          "Menggunakan elemen <header>, <nav>, <main>, <section>, <article>, dan <footer> serta memahami pentingnya semantic markup.",
+      },
+      {
+        title: "Bab 9 — Multimedia",
+        preview:
+          "Menyisipkan audio dan video ke halaman web serta memanfaatkan <iframe> dan embed secara tepat.",
+      },
+      {
+        title: "Bab 10 — Atribut Lanjutan",
+        preview:
+          "Perbedaan dan penggunaan id dan class serta global attributes seperti title, hidden, lang, dan data-*.",
+      },
+      {
+        title: "Bab 11 — Formulir Lanjutan",
+        preview:
+          "Tipe input baru (email, number, date, dll.), validasi form HTML5, serta atribut required, pattern, dan autofocus.",
+      },
+      {
+        title: "Bab 12 — Accessibility (A11y)",
+        preview:
+          "Menulis alt text yang baik, menghubungkan label pada formulir, dan pengenalan ARIA roles.",
+      },
+      {
+        title: "Bab 13 — Optimasi SEO Dasar",
+        preview:
+          "Menyusun meta description, struktur semantic untuk SEO, serta penerapan Open Graph tag.",
+      },
+      {
+        title: "Bab 14 — Microdata & Structured Data",
+        preview:
+          "Pengenalan Schema.org dan penerapan JSON-LD untuk kebutuhan structured data dan SEO.",
+      },
+      {
+        title: "Bab 15 — Integrasi dengan CSS & JS",
+        preview:
+          "Hubungan HTML, CSS, dan JavaScript, penggunaan inline, internal, dan external CSS, serta penyisipan script.",
+      },
+      {
+        title: "Bab 16 — Responsive Design",
+        preview:
+          "Pengaturan viewport meta, dasar media queries, dan penyusunan layout yang responsif di berbagai ukuran layar.",
+      },
+      {
+        title: "Bab 17 — Performance & Best Practices",
+        preview:
+          "Menerapkan lazy loading gambar, optimasi struktur HTML, dan best practice semantic.",
+      },
+      {
+        title: "Bab 18 — HTML API Lanjutan",
+        preview:
+          "Mengenal Geolocation API, Drag & Drop API, serta penyimpanan data di browser lewat LocalStorage dan SessionStorage.",
+      },
+      {
+        title: "Bab 19 — Keamanan di HTML",
+        preview:
+          "Dasar sanitasi input dan langkah pencegahan celah XSS pada aplikasi web.",
+      },
+      {
+        title: "Bab 20 — Proyek Expert",
+        preview:
+          "Praktik membangun website portofolio, landing page produk yang SEO friendly, dan formulir registrasi dengan validasi.",
+      },
+    ],
+  },
+
 ];
