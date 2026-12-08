@@ -168,7 +168,7 @@ export default function DesignGallerySection({
     <section
       id="design-gallery"
       aria-label="Galeri Desain"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 py-20 sm:py-28"
+      className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 sm:py-28 dark:bg-[#0b0c0e]"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
